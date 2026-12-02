@@ -22,6 +22,9 @@ through it.
   from-scratch one.
 - **Ask clarifying questions** before making architectural changes or restructuring folders.
 - **Cite sources**: reference the original paper (title, authors, year) for each architecture.
+- **Write code like an ML engineer or data scientist**: simple, idiomatic, well-named, one
+  statement per line. Nothing more complicated than the lesson needs.
+- **Check for newer models online** before describing anything as the latest.
 - Follow the procedures in [SKILLS.md](SKILLS.md) for recurring tasks.
 
 @SKILLS.md
@@ -60,11 +63,18 @@ studied and understood that notebook (not just when the notebook exists).
          `15-pretraining-at-scale`
    - [ ] Loading real open-source weights into my own implementation and matching outputs —
          `LOAD_PRETRAINED` flags in `13`, `16`, `19`
+7. **The 2025–2026 frontier**
+   - [ ] Local/global attention, attention sinks (gpt-oss, Gemma 4) — `21-gpt-oss`
+   - [ ] Gated linear attention (Qwen3-Next → Qwen3.8) — `22-qwen3-next-hybrid`
+   - [ ] DeepSeek Sparse Attention (V3.2, GLM-5.x, Mistral Large 4) — `23-sparse-attention`
+   - [ ] Delta attention, Attention Residuals, LatentMoE (Kimi K3) — `24-kimi`
+   - [ ] Compressed attention, mHC (DeepSeek-V4) — `25-deepseek-v4`
+   - [ ] Gated residuals, squared ReLU (Amazon Ergo) — `26-ergo`
 
 ## Repository Structure
 
 - `Building-LLM-Architectures/` - one Jupyter notebook per architecture, numbered in
-  historical / learning order (`01-perceptron.ipynb` … `20-deepseek-v3.ipynb`), plus
+  historical / learning order (`01-perceptron.ipynb` … `26-ergo.ipynb`), plus
   `README.md` (index of notebooks), `CLAUDE.md` and `SKILLS.md`.
 - `Building-LLM-Architectures/data/` - datasets: MNIST (downloaded by torchvision),
   `tinyshakespeare.txt`, `perceptron_toydata.txt`, and the FineWeb-Edu sample + token shard
@@ -72,9 +82,9 @@ studied and understood that notebook (not just when the notebook exists).
 - `Building-LLM-Architectures/checkpoints/` - model checkpoints written by notebook 15.
 - `.venv/` - local Python virtual environment (do not edit or commit).
 
-Every LLM notebook (13, 16–20) checks its from-scratch model against the Hugging Face
-`transformers` reference implementation (tiny random config, identical logits) and counts the
-parameters of the real models on the `meta` device.
+Every LLM notebook (13, 16–26) checks its from-scratch code against the Hugging Face
+`transformers` reference implementation (tiny random config): whole-model logits in 13, 16–22 and
+26, individual layers in 23–25.
 
 Notebooks 01 and 02 are adapted from Sebastian Raschka's
 [deeplearning-models](https://github.com/rasbt/deeplearning-models) repository; keep the
@@ -84,7 +94,7 @@ attribution when modifying them.
 
 - Python 3.12, virtual environment in `.venv/` (Windows).
 - Main libraries: PyTorch, torchvision, NumPy, Matplotlib, scikit-learn, `regex`.
-- Hugging Face `transformers` (v5) and `datasets`: used only to validate implementations, load
+- Hugging Face `transformers` (v5, at least 5.25) and `datasets`: used only to validate implementations, load
   real weights (optional flags) and stream large datasets. In v5 MoE experts are stored as fused
   `gate_up_proj` / `down_proj` tensors and RoPE settings live in `config.rope_parameters`.
 - Activate: `.venv\Scripts\activate` (PowerShell) or `source .venv/Scripts/activate` (Git Bash).
